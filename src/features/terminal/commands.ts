@@ -23,6 +23,7 @@ const HELP: [usage: string, description: string][] = [
   ['open <project>', 'open its link'],
   ['work', 'where I work'],
   ['skills', 'what I use'],
+  ['certs', 'certifications and awards'],
   ['resume', 'open my resume'],
   ['contact', 'how to reach me'],
   ['neofetch', 'system info, sort of'],
@@ -42,9 +43,17 @@ export const ALIASES: Record<string, string> = {
   socials: 'contact',
   hire: 'contact',
   cv: 'resume',
+  awards: 'certs',
+  certifications: 'certs',
   quit: 'exit',
   q: 'exit',
 };
+
+/** Public Credly badges, so `certs` can offer a link that proves the claim. */
+const CREDLY = {
+  agentDevelopment: 'https://www.credly.com/badges/d3f698ee-d906-44e5-b173-79a85d9189d1/public_url',
+  deployment: 'https://www.credly.com/badges/19b7eec4-cb11-4991-9e3d-bf3f1d159ead/public_url',
+} as const;
 
 const NEOFETCH_LOGO = [
   String.raw`     _ ____   ____ `,
@@ -132,7 +141,7 @@ export function createCommands(ctx: TerminalContext): Record<string, Command> {
       '    cached 8,400+ field combinations: 80% fewer DB calls, p95 from 45 s to ~5 s.',
       '    two-level authorization on Cedar for 12+ roles.',
       '',
-      dim('awards: Top Impactor, Spot Excellence (2025)'),
+      `${dim('awards: Top Impactor, Spot Excellence (2025) · see')} ${cmd('certs')}`,
     ],
 
     skills: () => [
@@ -142,6 +151,20 @@ export function createCommands(ctx: TerminalContext): Record<string, Command> {
       '  infra       AWS, Temporal, Docker, Cosmos DB, SST/CDK',
       '  access      OpenFGA, Cedar, OAuth 2.0, Keycloak',
       '  ai          Ollama, MCP, LangChain, LangGraph, RAG',
+    ],
+
+    certs: () => [
+      bright('certifications'),
+      `  Gemini Enterprise Agent Development ${dim('· Google Cloud, 2026')}`,
+      `    certified partner specialist ${dim('·')} ${link('verify on credly', CREDLY.agentDevelopment)}`,
+      `  Gemini Enterprise Deployment ${dim('· Google Cloud, 2026')}`,
+      `    certified partner specialist ${dim('·')} ${link('verify on credly', CREDLY.deployment)}`,
+      `  GraphQL Developer Associate ${dim('· Apollo GraphQL, 2025')}`,
+      '',
+      bright('awards'),
+      `  Top Impactor ${dim('· company-wide, HashedIn by Deloitte, 2025')}`,
+      `  Spot Excellence ${dim('· HashedIn by Deloitte, 2025')}`,
+      `  Smart India Hackathon ${dim('· third place, preliminary round, 2023')}`,
     ],
 
     resume: () => {

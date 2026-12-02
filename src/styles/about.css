@@ -143,3 +143,104 @@
     grid-template-columns: 90px 1fr;
   }
 }
+
+/*
+ * What I use, then what I hold: the skills grid reads like the "currently" list
+ * above it (label, then value) so the eye keeps one rhythm down the column.
+ * Credentials sit in two columns with the year pinned right, like an index.
+ */
+.skills {
+  margin: 8px 0 0;
+  font-size: 13px;
+  /* .mono lowercases, and PostgreSQL, Node.js and MCP need their own case */
+  text-transform: none;
+}
+
+.skills dt {
+  text-transform: lowercase;
+}
+
+.skills div {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.skills dt,
+.skills dd {
+  margin: 0;
+}
+
+.creds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin: 40px 0 0;
+}
+
+.creds__label {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.creds__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.creds__list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* the issuer sits under the name on one line, quieter than it */
+.creds__list .muted {
+  display: block;
+  margin-top: 3px;
+  /* 11px keeps "Google Cloud · certified partner specialist" on one line */
+  font: 400 11px/1.4 var(--mono);
+}
+
+/* a verifiable badge: underlined only on hover, like the other quiet links */
+.creds__link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.3s;
+}
+
+.creds__link:hover {
+  text-decoration-color: var(--dim);
+}
+
+.creds__ext {
+  margin-left: 6px;
+  font: 400 11px var(--mono);
+  color: var(--dim);
+}
+
+.creds__year {
+  flex: none;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+@media (max-width: 860px) {
+  .skills div {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .creds {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
